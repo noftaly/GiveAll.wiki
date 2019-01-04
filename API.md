@@ -5,7 +5,7 @@
 L'api apparait réellement sous sa forme finale en version 2.0. Quasiment toutes les fonctions sont préfixées de GiveAll_. Je les ai classées en 3 catégories distinctes : 
 1. Les fonctions d'exécution, qui permettent d'exécuter une commande,
 2. Les fonctions d'information, qui retournent une valeur et qui permettent donc d'avoir des informations sur une donnée
-3. Les fonctions d'action, qui sont peut utile pour vous car c'est surtout pour manipuler les GUIs etc côté dev.
+3. Les fonctions d'action, qui sont peut utile pour vous car c'est surtout pour manipuler les GUIs etc côté dev. C'est pour ça qu'elle n'apparaitront pas dans cette documentation.
 
 
 ## Les fonctions d'exécution
@@ -147,17 +147,86 @@ Le paramètres doit être du texte.
 
 ## Les fonctions d'informations
 
-#### titre
-text
+#### GiveAll_debug()
+La fonction GiveAll_debug retourne une liste de texte, contenant les erreurs dans la configuration. Si vous mettez `true` en paramètre, alors les erreurs seront fixées.
+```
+GiveAll_debug(FIX)
+```
+FIX est un booléen facultatif. Il est sur `true` par défaut
 
-#### titre
-text
+#### GiveAll_gaExist()
+La fonction GiveAll_gaExist permet de savoir si un GiveAll existe
+```
+GiveAll_gaExist(GIVEALL)
+```
+Le paramètre doit être du texte.
+La fonction retourne `true` si le giveall existe, sinon elle retourne `false`
 
+#### GiveAll_grpExist()
+La fonction GiveAll_grpExist permet de savoir si un groupe existe
+```
+GiveAll_grpExist(GROUP)
+```
+Le paramètre doit être du texte.
+La fonction retourne `true` si le groupe existe, sinon elle retourne `false`
 
-## Les fonctions d'action
+#### GiveAll_isInProgress()
+La fonction GiveAll_isInProgress permet de savoir si un giveall est en cours
+```
+GiveAll_isInProgress(GIVEALL)
+```
+Le paramètre doit être du texte.
+La fonction retourne `true` si le giveall est en phase de compte a rebours ou de give, sinon elle retourne `false`
 
-#### titre
-text
+#### GiveAll_current()
+La fonction GiveAll_current retourne une liste de texte de tous les GiveAlls en cours
+```
+GiveAll_current()
+```
 
-#### titre
-text
+#### GiveAll_hasConditions()
+La fonction GiveAll_hasConditions permet de savoir si un giveall a des conditions
+```
+GiveAll_hasConditions(GIVEALL)
+```
+Le paramètre doit être du texte.
+La fonction retourne `true` si le giveall a des conditions, sinon elle retourne `false`
+
+#### GiveAll_activeConditions()
+La fonction GiveAll_activeConditions retourne le nombre de condition que le GiveAll a.
+```
+GiveAll_activeConditions(GIVEALL)
+```
+Le paramètre doit être du texte.
+La fonction retourne un entier.
+
+#### GiveAll_isBlacklist()
+La fonction GiveAll_isBlacklist permet de savoir si un joueur est blacklist d'un giveall.
+```
+GiveAll_isBlacklist(PLAYER, GIVEALL)
+```
+**Les deux paramètres** doivent être du texte.
+La fonction retourne `true` si le joueur est blacklist, sinon elle retourne `false`
+
+#### GiveAll_isLastGiveAll()
+La fonction GiveAll_isLastGiveAll permet de savoir si il ne reste plus de GiveAll.
+```
+GiveAll_isLastGiveAll()
+```
+La fonction retourne `true` s'il n'y a plus de giveall, sinon elle retourne `false`
+
+#### GiveAll_playerCanReceiveItems()
+La fonction GiveAll_playerCanReceiveItems permet de savoir un joueur peu recevoir les items d'un GiveAll.
+```
+GiveAll_playerCanReceiveItems(PLAYER, GIVEALL)
+```
+Le joueur doit être du type player, et le giveall doit être du texte.
+La fonction retourne `true` s'il le joueur peut recevoir les items d'un giveall, sinon elle retourne `false`
+
+#### GiveAll_playerCanReceiveItems()
+La fonction GiveAll_playerCanReceiveItems permet de savoir un joueur peu recevoir les items d'un GiveAll.
+```
+GiveAll_playerCanReceiveItems(PLAYER, GIVEALL)
+```
+Le joueur doit être du type player, et le giveall doit être du texte.
+La fonction retourne `true` s'il le joueur peut recevoir les items d'un giveall, sinon elle retourne `false`
