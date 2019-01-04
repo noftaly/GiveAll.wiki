@@ -1,11 +1,11 @@
-#Comment utiliser l'API ?
+# Comment utiliser l'API ?
 
-##Utiliser l'API — Introduction
+## Utiliser l'API — Introduction
 
-##Les fonctions d'exécution
+## Les fonctions d'exécution
 
-####test
+#### test
 
-##Les fonctions d'informations
+## Les fonctions d'informations
 
-##Les fonctions d'action
+## Les fonctions d'action
